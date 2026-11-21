@@ -16,7 +16,7 @@
 
 \title{Where does the Dot Product Come From?}
 \author{R. Scott McIntire}
-\date{Aug 11, 2026}
+\date{Nov 21, 2026}
 
 \begin{document}
 
@@ -426,8 +426,66 @@ pairwise orthogonal and sum to ${\bf p}$, then
 \be
   \sum_{i=1}^m {\bf w}_i & = & {\bf p} \nonumber \\
   {\bf w}_i \cdot {\bf w}_j  & = & 0 \quad \forall i, j \in [1, m] \; i \ne j \nonumber \\
-  \|{\bf p}\|^2 & = & \sum_{i=1}^m \|{\bf w}_i\|^2 
+  \|{\bf p}\|^2 & = & \sum_{i=1}^m \|{\bf w}_i\|^2
 \ee
+
+{\bf A worked example.} Everything in this section has been done with
+letters. Before going further we run the machinery on actual numbers,
+starting with a case where we already know the answer -- which is how one
+learns to trust a new tool.
+
+{\em A case we can see.} Let the road be the $x$-axis: ${\bf v} = [2, 0]$.
+Let the destination be ${\bf p} = [3, 4]$. No formula is needed: the
+closest point of the $x$-axis to $[3, 4]$ is $[3, 0]$, directly below it,
+at a distance of $4$. The formula agrees:
+$$ t^* = \frac{{\bf p} \cdot {\bf v}}{{\bf v} \cdot {\bf v}}
+       = \frac{3 \cdot 2 + 4 \cdot 0}{2 \cdot 2 + 0 \cdot 0} = \frac{6}{4} = \frac{3}{2} $$
+$$ P_{\bf v}({\bf p}) = \frac{3}{2}\,[2, 0] = [3, 0],
+\qquad {\bf w} = [3, 4] - [3, 0] = [0, 4]. $$
+Driving at speed $2$, we reach the drop-off point at time $3/2$.
+
+{\em A case we cannot see so easily.} Now tilt the road:
+${\bf v} = [1, 2]$, with destination ${\bf p} = [4, 3]$. Then
+${\bf p} \cdot {\bf v} = 4 \cdot 1 + 3 \cdot 2 = 10$ and
+${\bf v} \cdot {\bf v} = 1 + 4 = 5$, so
+$$ t^* = \frac{10}{5} = 2, \qquad P_{\bf v}({\bf p}) = 2\,[1, 2] = [2, 4],
+\qquad {\bf w} = [4, 3] - [2, 4] = [2, -1]. $$
+Each claim of this section can now be checked by arithmetic:
+\bi
+  \item {\em The leftover is orthogonal to the road:}
+    ${\bf w} \cdot {\bf v} = 2 \cdot 1 + (-1) \cdot 2 = 0$.
+  \item {\em Pythagoras:} $\|{\bf p}\|^2 = 16 + 9 = 25$, while
+    $\|P_{\bf v}({\bf p})\|^2 + \|{\bf w}\|^2 = (4 + 16) + (4 + 1) = 25$.
+  \item {\em Cauchy--Schwarz:} $({\bf p} \cdot {\bf v})^2 = 100$ and
+    $({\bf p} \cdot {\bf p})({\bf v} \cdot {\bf v}) = 25 \cdot 5 = 125$,
+    so $100 \le 125$. The gap, $25$, is
+    $\|{\bf w}\|^2 \, \|{\bf v}\|^2 = 5 \cdot 5$ -- the leftover, exactly
+    as the derivation said.
+  \item {\em The speed does not matter:} with $3{\bf v} = [3, 6]$ in place
+    of ${\bf v}$ we get $t^* = 30/45 = 2/3$ and
+    $P_{3{\bf v}}({\bf p}) = \frac{2}{3}\,[3, 6] = [2, 4]$ -- the same
+    drop-off point, reached in a third of the time.
+  \item {\em It really is the closest point:} the squared distance from
+    ${\bf p}$ to $t\,{\bf v}$ is $(4 - t)^2 + (3 - 2t)^2 = 5(t - 2)^2 + 5$,
+    which is smallest, with value $5 = \|{\bf w}\|^2$, at $t = 2$.
+\ei
+For the original problem with a starting point, take
+${\bf p}_0 = [1, 1]$ and ${\bf p}_1 = [5, 4]$, so that
+${\bf p}_1 - {\bf p}_0 = [4, 3]$ as above. The passenger is dropped off at
+time $2$ at the point ${\bf p}_0 + [2, 4] = [3, 5]$, a distance
+$\sqrt{5} \approx 2.24$ from the destination.
+
+{\em A case with no picture at all.} In ${\bf R}^4$ take
+${\bf v} = [1, 1, 1, 1]$ and ${\bf p} = [1, 2, 3, 6]$. Then
+${\bf p} \cdot {\bf v} = 12$ and ${\bf v} \cdot {\bf v} = 4$, so
+$t^* = 3$ and
+$$ P_{\bf v}({\bf p}) = [3, 3, 3, 3], \qquad {\bf w} = [-2, -1, 0, 3]. $$
+The number $3$ is the {\em average\/} of the entries of ${\bf p}$, and the
+leftover is the list of deviations from the average, which sum to zero --
+that is what ${\bf w} \cdot {\bf v} = 0$ says here. So the ordinary
+average of a list of numbers is a projection: it is the constant list
+closest to the data. We did not set out to find the average; the
+projection formula handed it to us.
 
 
 \section{Standard Unit Vectors and their Generalization}
@@ -801,6 +859,116 @@ which is exactly the role it played in the projection formula where it
 was born. And the equality case of Cauchy--Schwarz gives the angle its
 extremes: $\cos\theta = \pm 1$ exactly when the leftover ${\bf w}$
 vanishes -- when the destination lies on the road.
+
+\section{Where It Fails}
+An idea is not fully understood until one knows where it stops working.
+The whole paper rested on a short list of things: a product that is
+symmetric, that distributes, and for which $\langle {\bf x}, {\bf x}
+\rangle$ is positive unless ${\bf x} = {\bf 0}$; and, quietly, the fact
+that we only ever projected onto a line or onto the span of finitely many
+vectors. Remove any one of these and the car no longer finds its
+drop-off point. Each failure is the entrance to another subject.
+
+{\bf Drop positivity.} Keep symmetry and the distributive property, but
+change one sign. For pairs ${\bf x} = [t, x]$ define
+$$ \langle {\bf x}, {\bf y} \rangle \; \equiv \; x_1 y_1 - x_2 y_2 . $$
+Take ${\bf u} = [1, 0]$ and ${\bf v} = [2, 1]$. Then
+$\langle {\bf u}, {\bf v} \rangle = 2$,
+$\langle {\bf u}, {\bf u} \rangle = 1$ and
+$\langle {\bf v}, {\bf v} \rangle = 3$, so
+$$ \langle {\bf u}, {\bf v} \rangle^2 = 4 \; > \; 3 =
+   \langle {\bf u}, {\bf u} \rangle \, \langle {\bf v}, {\bf v} \rangle . $$
+The Cauchy--Schwarz inequality has {\em reversed\/}. The reason is in
+plain view if we try to find the closest point of the road to ${\bf u}$:
+$$ \langle {\bf u} - t\, {\bf v}, \; {\bf u} - t\, {\bf v} \rangle
+   \; = \; (1 - 2t)^2 - t^2 \; = \; 1 - 4t + 3t^2 , $$
+which is {\em negative\/} for $t$ between $1/3$ and $1$. Our proof began
+with ``the leftover has non-negative length''; here the leftover's
+``squared length'' at $t^* = 2/3$ is $-1/3$. A quantity that can be
+negative is not a squared distance, and ``closest'' has lost its meaning.
+
+Matters get worse with other roads. For ${\bf v} = [1, 2]$ we have
+$\langle {\bf v}, {\bf v} \rangle = -3$, and the same expression,
+$1 - 2t - 3t^2$, is a parabola opening {\em downward\/}: it has no
+minimum at all. For ${\bf v} = [1, 1]$ we have
+$\langle {\bf v}, {\bf v} \rangle = 0$ although ${\bf v} \neq {\bf 0}$,
+and the formula $t^* = \langle {\bf u}, {\bf v} \rangle /
+\langle {\bf v}, {\bf v} \rangle$ asks us to divide by zero. The one move
+of this paper -- divide by ${\bf v}$ as best you can -- is not available.
+
+This product is not a curiosity. It is the geometry of special
+relativity, with $t$ a time and $x$ a position; the three kinds of road
+above are called time-like, space-like and light-like. There is no angle
+in the sense of the Coda, since the ratio
+$\langle {\bf u}, {\bf v} \rangle / (\|{\bf u}\| \, \|{\bf v}\|)$ is no
+longer confined to $[-1, 1]$ (here it is $2/\sqrt{3}$), and the reversed
+inequality is the mathematics behind the twin paradox.
+
+{\bf Keep a length, but drop the product.} Suppose distance is measured
+the way a taxi in a city grid measures it: $\|{\bf x}\| = |x_1| + |x_2|$.
+This is an honest length -- it is zero only for ${\bf 0}$, it scales, and
+it obeys the triangle inequality. Take the road ${\bf v} = [1, 1]$ and the
+destination ${\bf p} = [1, 0]$. The distance from $t\,{\bf v}$ to
+${\bf p}$ is
+$$ |1 - t| + |0 - t| \; = \; 1 \qquad \hbox{for every $t$ between $0$ and $1$}, $$
+and larger outside that range. {\em Every\/} point of the road from
+$[0, 0]$ to $[1, 1]$ is a closest point. There is no single drop-off
+point, so there is no projection function $P_{\bf v}$, and nothing to
+refactor into a product.
+
+Return to the last worked example, ${\bf v} = [1, 1, 1, 1]$ and
+${\bf p} = [1, 2, 3, 6]$, with the taxi length
+$\sum_i |x_i|$. The total $\sum_i |p_i - t|$ equals $6$ for every $t$
+from $2$ to $3$ and is larger elsewhere: the closest constant lists are
+those between the two middle entries. Where the dot product handed us the
+{\em average\/}, the taxi length hands us the {\em median\/} -- which need
+not be a single number, and which does not add: the lists $[0, 0, 1]$ and
+$[0, 1, 0]$ each have median $0$, while their sum $[0, 1, 1]$ has median
+$1$. The linearity of projection, which we called powerful, is gone.
+
+What the taxi length lacks is a product behind it. Any length induced by
+an inner product satisfies
+$\|{\bf x} + {\bf y}\|^2 + \|{\bf x} - {\bf y}\|^2 =
+2\|{\bf x}\|^2 + 2\|{\bf y}\|^2$ (expand both squares; the cross terms
+cancel). For the taxi length and ${\bf x} = [1, 0]$, ${\bf y} = [0, 1]$
+the left side is $4 + 4 = 8$ and the right side is $2 + 2 = 4$. So no
+inner product induces it. The study of lengths without products, and of
+what can still be said about best approximation, belongs to the theory of
+normed spaces; the median is where it meets statistics.
+
+{\bf Project onto too large a space.} In ${\bf R}^n$, and whenever we
+projected onto the span of finitely many vectors, the closest point
+existed: we found it by one division per direction. With functions a new
+thing can happen. Take the continuous functions on $[-1, 1]$ with
+$\langle {\bf f}, {\bf g} \rangle = \int_{-1}^1 f(x)\, g(x)\, dx$, let the
+``road system'' be {\em all\/} polynomials, and let the destination be
+$p(x) = |x|$. Polynomials of higher and higher degree come as close to
+$|x|$ as we please -- the distance can be made smaller than any positive
+number -- but $|x|$ is not a polynomial, because of its corner at $0$, so
+the distance is never zero. The car gets closer forever and never arrives.
+There is no closest point.
+
+Nothing is wrong with the product here; all three properties hold. What
+fails is that the space of polynomials has a hole exactly where the
+answer should be. The remedy is to work in a space with no holes --
+a {\em complete\/} space, of which $L^2$ is the model -- and to project
+only onto subspaces that contain their own limit points. That is the
+subject of the companion paper ``Why Lebesgue Integration''.
+
+\begin{center}
+\begin{tabular}{l|l|l}
+{\bf What is dropped} & {\bf What goes wrong} & {\bf Where it leads} \\
+\hline
+positivity & no closest point; inequality reverses & special relativity \\
+the product & closest point not unique; not linear & normed spaces; the median \\
+finiteness & closest point never reached & completeness; $L^2$ \\
+\end{tabular}
+\end{center}
+
+Read the table the other way and it says what the dot product was for.
+Positivity makes ``closest'' mean something; the product makes the
+closest point unique and the projection linear; and finiteness, or
+completeness in its place, makes the closest point exist.
 
 {\bf Further reading.} Any linear algebra text develops these ideas in
 full; see, for example, G. Strang, {\it Introduction to Linear
