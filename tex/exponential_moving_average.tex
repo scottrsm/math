@@ -17,7 +17,7 @@
 
 \title{Derivation of the Exponential Moving Average}
 \author{R. Scott McIntire}
-\date{Aug 11, 2026}
+\date{Dec 26, 2026}
 
 \begin{document}
 
@@ -238,7 +238,7 @@ We derive a localized standard deviation of the process starting
 with the definition of the exponential moving average and its moving variance.%
 \footnote{This variance formula needs to be corrected by a factor which we 
 leave to the end. The correction is a factor that is used to make the 
-estimated standard deviation of the moving average {\em unbiased\/}.
+estimated variance of the process {\em unbiased\/}.
 The formula for this factor is the same for any normalized weights, and it
 does not involve the data. This means that it can be pre-computed
 independently of the data series.}
@@ -436,11 +436,11 @@ To find this factor we examine the expected value of the straightforward formula
 using to estimate the variance of the random variables.
 
 \begin{align}
-    \E{\sum_{i=1}^N (x_i - {\bar x})^2 w_i} &= \sum_{i=1}^N \E{(x_i - {\bar x})^2} w_i \\\nonumber
+    \E{\sum_{i=1}^N (x_i - {\bar x})^2 w_i} &= \sum_{i=1}^N \E{(x_i - {\bar x})^2} w_i \label{standard_emp_var} \\\nonumber
     &= \sum_{i=1}^N \E{\left((x_i - \mu) + (\mu - {\bar x})\right)^2} w_i \\\nonumber 
     &= \sum_{i=1}^N \E{(x_i - \mu)^2 - 2(x_i - \mu)({\bar x} - \mu ) + ({\bar x} - \mu)^2} w_i \\\nonumber 
     &= \sum_{i=1}^N \left( \E{(x_i - \mu)^2} + \E{({\bar x} - \mu)^2}
-              - 2\E{(x_i - \mu) ({\bar x} - \mu) } \right) w_i \label{standard_emp_var}
+              - 2\E{(x_i - \mu) ({\bar x} - \mu) } \right) w_i
 \end{align}
 We separately compute the expectation of each of the three summands.
 \begin{align}
@@ -468,7 +468,7 @@ We separately compute the expectation of each of the three summands.
     &=  \sigma^2 w_i
 \end{align}
 
-Substituting these three results into \eqref{standard_emp_var}:
+Substituting these three results into the last line of \eqref{standard_emp_var}:
 \begin{align*}
     \E{\sum_{i=1}^N (x_i - {\bar x})^2 w_i}
     &= \sum_{i=1}^N \left( \sigma^2 + \sigma^2 \sum_{j=1}^N w_j^2 - 2\sigma^2 w_i \right) w_i \\
@@ -482,10 +482,14 @@ As a consequence, the formula requires $N > 1$.}
 
 Consequently, $\frac{1}{1 - \sum_{i=1}^N w_i^2} \sum_{i=1}^N (x_i - {\bar x})^2 w_i$ 
 is an unbiased estimator for the variance of any of the IID variables: $\{x_i\}_{i=1}^N$. 
-The unbiased standard deviation is then
+The corresponding estimate of the standard deviation is then
 \begin{align}
     \sqrt{\frac{1}{1 - \sum_{i=1}^N w_i^2} \sum_{i=1}^N (x_i - {\bar x})^2 w_i} 
 \end{align}
+(It is the square of this quantity that is unbiased, for the variance. The
+square root is not a linear function, so the standard deviation estimate
+itself is not exactly unbiased -- the usual state of affairs, even for the
+familiar equal-weight formula.)
 
 What is the formula when the weights are evenly distributed? That would mean that the weights are $w_i = \frac{1}{N}$.
 In this case the estimate for the standard deviation of the random variables is:

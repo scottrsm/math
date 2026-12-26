@@ -8,7 +8,7 @@
 \footline{\hss\tenrm\folio\hss}
 
 \mantitle{Singular Transformations of Probability Density Functions}
-{R. Scott McIntire}{Aug 11, 2026}
+{R. Scott McIntire}{Dec 26, 2026}
 
 \section{Overview}
 Suppose you know the joint density of a pair of random variables,
@@ -291,12 +291,13 @@ P_Y({\bf y}) & =
 }
 $$
 But in this case the component manifold, $\Omega_{X_2}$, is just $f^{-1}({\bf y})$.
-If we parameterize this as ${\bf r}(\mu; {\bf y})$, then by Lemma 2 we
+If we parameterize this as ${\bf r}(\mu; {\bf y})$, with $\mu$ ranging
+over a parameter domain $\Omega \subset {\bf R}^{n-m}$, then by Lemma 2 we
 have
 $$
 \eqalignno{
 P_Y({\bf y}) & =
-\int_{f^{-1}({\bf y})}
+\int_{\Omega}
 {P_X({\bf r}(\mu; {\bf y})) \over
 \sqrt{ |Df({\bf r}(\mu; {\bf y})) Df^T({\bf r}(\mu; {\bf y})) | } }
 \,  \sqrt{|D_{\mu}{\bf r}^T(\mu; {\bf y})

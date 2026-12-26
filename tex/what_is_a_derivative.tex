@@ -4,7 +4,7 @@
 
 \title{What is a Derivative \\ (with Applications to Data Science and Physics)}
 \author{R. Scott McIntire}
-\date{Aug 11, 2026}
+\date{Dec 26, 2026}
 \setlength{\textwidth}{6.5in}
 \setlength{\textheight}{7.5in}
 \setlength{\hoffset}{-0.75in}
@@ -412,12 +412,16 @@ dot product for vectors. It is a different inner product than the one we just de
 
 Going back to the problem at hand we note that there is
 a {\em representation\/} result for linear functions on our function space,
-$H$ -- technically, for a Hilbert space.
+$H$ -- technically, for a Hilbert space: an inner product space that is
+{\em complete\/}. (The smooth functions are not complete under the inner
+product above; the result lives in their completion. For the functional we
+care about this will not matter, because we will exhibit its representing
+function directly.)
 All {\em continuous\/} linear functions\footnote{Continuity is essential in infinite dimensions; there are further details we won't bother with.}, also called
 functionals, which map the function space to $R$
 can be represented by a function in the function space
 -- a generalization of $R^n$. In $R^n$ we found functionals could be
-represented by a {\em vector\/}. Analogously, for every linear functional, $L$,
+represented by a {\em vector\/}. Analogously, for every continuous linear functional, $L$,
 in our function space there is a {\em function\/}, $a_L$, such that:
 \begin{align}
 L(f) &= \langle a_L, f \rangle

@@ -7,7 +7,7 @@
 \footline{\hss\tenrm\folio\hss}
 
 \mantitle{A Balance Law Interpretation of the Fokker-Planck Equation}
-{R. Scott McIntire}{Aug 11, 2026}
+{R. Scott McIntire}{Dec 26, 2026}
 
 \section{Overview}
 
@@ -355,8 +355,9 @@ p(\tau,{\cal X}(\tau; {\bf z})) \bigg|
 {\partial {\bf z}} \bigg| \; d{\bf z} = 0
 $$
 (Here $| \cdot |$ denotes the determinant. It is positive -- it equals $1$
-at $\tau = 0$ and, the flow being invertible, never vanishes -- so no
-absolute value is needed in the change of variables.)
+at $\tau = 0$ and, by Liouville's formula below, it is the exponential of
+the integral of $\nabla \cdot {\bf f}$ along the trajectory, which never
+vanishes -- so no absolute value is needed in the change of variables.)
 The derivative is 
 $$
 \eqalignno{
@@ -526,7 +527,7 @@ driven primarily by the differential system (5a-b), but which incorporates
 the dynamics of diffusion as well. 
 Such a governing equation is called a Fokker-Planck
 equation. Note that $p(t, {\bf x})$ can no longer be the transported
-density of the last section: for that density, equation (6) says the
+density of the balance law computation above: for that density, equation (6) says the
 probability in a moving region never changes, which is exactly what
 diffusion violates. Instead, let $X$ be a random variable with density
 $P_X({\bf x})$, let ${\cal X}(t; {\bf x}_0)$ be the solution of (5a-b),
@@ -551,7 +552,7 @@ probability gradient on the boundary. This is the same mechanism as
 the heat equation. In the general case, the diffusion behaves as 
 the diffusion in the generalized heat equation.
 
-The computation (7)--(9) of the last section nowhere used the fact that
+The computation (7)--(9) of the balance law subsection nowhere used the fact that
 $p$ was the transported density: it is an identity, valid for any smooth
 density $p$, expressing the derivative of the left hand side of (16) when
 the regions $\Omega_\tau$ move with the flow of (5a-b). Reusing it, we
