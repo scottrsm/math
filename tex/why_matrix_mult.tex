@@ -7,7 +7,7 @@
 
 \title{Origins of Matrix/Vector and Matrix/Matrix Multiplication}
 \author{R. Scott McIntire}
-\date{Aug 11, 2026}
+\date{Dec 26, 2026}
 \setlength{\textwidth}{6.5in}
 \setlength{\textheight}{7.5in}
 \setlength{\hoffset}{-0.75in}
@@ -51,6 +51,21 @@ coefficients, and then ask what ``multiply,'' ``associate,'' ``identity,'' and
 of this approach is that the definitions of matrix/vector and matrix/matrix
 multiplication will not be conventions handed down to be memorized; each will
 be {\em forced\/}.
+
+Before the board grows all the way, here is the smallest case beyond a single
+equation. Two lines in the plane -- where do they cross?
+\begin{align*}
+  2 x_1 + \phantom{3} x_2 &= 5 \\
+  x_1 + 3 x_2 &= 10
+\end{align*}
+By hand: the first equation gives $x_2 = 5 - 2 x_1$; substituting into the
+second gives $x_1 + 15 - 6 x_1 = 10$, so $x_1 = 1$ and then $x_2 = 3$. The
+lines cross at $(1, 3)$. Notice what the problem is made of: four coefficients
+$2, 1, 1, 3$ arranged in a square, two unknowns, and two right hand sides.
+Notice also what the solution was {\em not\/}: it was not a single division,
+as in the scalar case. We would like it to be one -- to write the square of
+coefficients as a single object, $A$, and ``divide'' by it. Keep this example
+at hand; every general formula below can be checked against it.
 
 The multi-dimensional problem has a lot more variables and coefficients.
 To start, we need to be more systematic about the naming of these coefficients.
