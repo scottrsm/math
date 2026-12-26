@@ -9,6 +9,16 @@ file = "mainindex.idx"
 # Read in the index file.
 df = pd.read_csv(file, header=None, names=["phrase", "lnum"])
 
+# Merge phrases that differ only in capitalization (e.g. "Chain Rule" and
+# "chain rule"): each group is listed once, under its most frequent spelling
+# (ties go to the spelling that sorts first).
+df["phrase"] = df["phrase"].str.strip()
+canon = (
+    df.groupby(df["phrase"].str.lower())["phrase"]
+      .agg(lambda s: s.value_counts().sort_index().idxmax())
+)
+df["phrase"] = df["phrase"].str.lower().map(canon)
+
 # Group line numbers by phrases...
 gs = (
     df.groupby("phrase")["lnum"]

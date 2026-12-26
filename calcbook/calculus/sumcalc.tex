@@ -19,8 +19,8 @@ There is, and it comes from remembering where the velocities came from. Each
 $v_n$ was computed from a {\it difference\/} of odometer readings,
 $v_n = \Delta x_n / h$; so $v_n \, h = \Delta x_n$, where
 $\{x_n\}_{n=0}^{N}$ is the day's odometer data (this time starting the count at
-$0$, the first reading of the day). The distance traveled over the $i^{\rm th}$
-interval is $x_{i+1} - x_i$, and the total distance for the day is the sum
+$0$, the first reading of the day). The distance traveled over each
+interval is the difference of the readings at its two ends, and the total distance for the day is the sum
 of all of these. In mathematical terms, this would be written:
 $$
 \obrace{(x_1 - x_0)}{first interval}  + 
@@ -144,7 +144,7 @@ Summarizing:
 $$
 \sum_{n=1}^N n = N (N + 1)/2
 $$
-So the sum of the first 1000 numbers is $(1000 * (1000 + 1))/2 = 500,500$.%
+So the sum of the first 1000 numbers is $(1000 * (1000 + 1))/2 = 500{,}500$.%
 \footnote{\kern 0.5pt \raise 0.5ex \hbox{\S}}{For clarity we will occasionally
 write ``$a * b$'' instead of the conventional ``$a\, b$'' to
 indicate the multiplication of $a$ and $b$.}

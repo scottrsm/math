@@ -68,7 +68,7 @@ into this formula and out would pop the debt for that month.
 
 \section{Basic Solution Strategy}
 The equation we wrote down for the debt as a function of the month 
-was an example of a {\it \index{difference}} equation: each term in the sequence is a function of previous 
+was an example of a {\it \index{difference equation}}: each term in the sequence is a function of previous 
 terms. The difference and summation calculus of the 
 first two chapters
 will play an important role in solving such equations. 
@@ -322,11 +322,11 @@ $$
 x_N = (1+r)^N L - p \biggl( {(1+r)^{N} - 1  \over r} \biggr) 
 $$
 
-\example{If a $30$ year loan is taken out on \$$100,000$ at an 
+\example{If a $30$ year loan is taken out on \$$100{,}000$ at an 
 annual interest rate of $6$\% with monthly payment 
 \$$600$, what is the outstanding debt after $5$ years?}
 
-The monthly rate is $r = 0.06 / 12 = 0.005$, $L = 100,000$, $p = 600$, and 
+The monthly rate is $r = 0.06 / 12 = 0.005$, $L = 100{,}000$, $p = 600$, and 
 $N = 5 * 12 = 60$. Plugging these values into the solution to our difference 
 equation gives
 $$
@@ -334,9 +334,9 @@ x_{60} = (1.005)^{60} * 100000 - 600 *
 \biggl({1.005^{60} - 1 \over 0.005} \biggr)
 $$
 After evaluating the expression on the right hand side we obtain
-$x_{60} = 93,023$. 
+$x_{60} = 93{,}023$. 
 This is the outstanding debt after $5$ years of monthly payments.
-During this time you will have paid $5 * 12 * 600 = 36,000$
+During this time you will have paid $5 * 12 * 600 = 36{,}000$
 dollars to the bank.
 
 The graph of the solution over the full $30$ years tells the story at a
@@ -358,7 +358,7 @@ solution compare, term by term, with the loan formula above?}
 
 \section{Summary}
 We are able to solve a simple \index{difference equation} by first
-rewriting the tangling of $x$'s as a \index{telescoping difference} and then use
+rewriting the tangling of $x$'s as a \index{telescoping difference} and then using
 the \index{Fundamental Theorem of Difference Calculus} to ``sum away'' the
 tangles. This leaves one element of the sequence, $x_N$, on one
 side of the equation and the sum of

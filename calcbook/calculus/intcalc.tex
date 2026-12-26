@@ -62,10 +62,9 @@ x(t_1) - x(t_0)  +  x(t_2) - x(t_1) \cr
 & = v_0 \Delta t_0 + v_1 \Delta t_1 \cr
 }
 $$
-%% KLUDGE: Had to add a break statement to avoid sill over
 Suppose instead the car velocity is
-a \index{piecewise constant function}, with velocities \break $v_0, v_1, \ldots, v_{N-1}$ over
-intervals $[t_0, t_1), [t_1, t_2), \ldots, [t_{N-1}, t_N]$.
+a \index{piecewise constant function}, with velocities $v_0$, $v_1$, \dots, $v_{N-1}$ over
+intervals $[t_0, t_1)$, $[t_1, t_2)$, \dots, $[t_{N-1}, t_N]$.
 Again, let $x_n$ be the sequence defined by $x_n = x(t_n)$. 
 What is the change in the distance over the 
 interval now?
@@ -160,7 +159,8 @@ Just as when we defined derivatives, it would be useful for us
 to have a notation for the limit of this process.
 \goodbreak
 \proclaim Definition(\index{Integral}). Given a function $f$ on an interval
-$[a,b]$. For any integer $N$ we chop up the interval $[a,b]$ into $N$ uniform pieces of length $h_N = (b-a)/N$.
+$[a,b]$, for any integer $N$ chop up the interval $[a,b]$ into $N$ uniform pieces of length $h_N = (b-a)/N$
+(so that $\Delta t_n = h_N$ for every $n$).
 By the notation $\int_{a}^{b} f(t) \, dt$ we 
 mean\footnote{\kern 0.5pt \raise 0.5ex \hbox{\dag}}{{\rm This definition only 
 works for well behaved functions. For example, it works for 
@@ -343,7 +343,7 @@ by evaluating a certain  function
 $x$ at $10$ and $0$ and taking the difference. It is a function that has 
 the property that $x'(t) = v(t) = t^2$. Can we guess what functions have 
 this property? We are looking for an {\it \index{anti-derivative}\/} of $v$. 
-We know that from the chapter on differentiation that  
+We know from the chapter on differentiation that 
 differentiation of power functions reduces their degree by $1$. To find 
 an \index{anti-derivative} we should do the opposite; that is, look for a function 
 of degree one more than $2$.
@@ -401,6 +401,7 @@ all $x \neq 0$ when $n < 0$. This may be written:
 $$
 \int x^n \, dx = x^{n+1} / (n+1)
 $$
+
 Note that when $n = -1$ we already know an anti-derivative (only valid for $x>0$): $\int 1/x \,dx = \ln(x)$.
 
 We will need a slightly larger base than just the power functions.

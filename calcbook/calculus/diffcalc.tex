@@ -79,7 +79,7 @@ See the figure below.
 So, here is a strategy for finding the \index{maximum}: If someone gives us a 
 graph of this function, place a level at some point on the graph 
 and move it along the graph. Notice that at a bump in the graph -- where 
-potentially there is a maximum or minimum  value -- the level is flat. If we 
+potentially there is a maximum or minimum  value -- the level is flat. If you 
 mark the point or points where this occurs
 you have a set of input candidates for the maximum.%
 \footnote{\kern 0.5pt \raise 0.5ex \hbox{*}}{We are quietly using a fact
@@ -239,7 +239,7 @@ $$
 So, if the approximation to the slope gets better and better the closer
 $h$ is to $0$, then it must be best when $h$ is $0$. 
 However, if we plug $0$ in for $h$
-in the equation above we get $0/0$ -- oops! -- $0/0$ is not defined.
+in the expression above we get $0/0$ -- oops! -- $0/0$ is not defined.
 What we need to do is track the values of (1) as $h$
 gets smaller and smaller
 and see where these values ``tend''.
@@ -339,7 +339,7 @@ here, but it is interesting to note that the notion of a derivative is not neces
 line (when it exists) at a point $(x,f(x))$ 
 is called the {\it derivative\/} of $f$ at $x$ and is denoted $f'(x)$. We take $f'$ to mean the function whose 
 value at any $x$ is the derivative of $f$ at $x$. The domain of this new function will be, in general, a subset of the domain
-of $f$.\footnote{\kern 0.5pt \raise 0.5ex \hbox{\ddag}}{See the appendix ``Functions, Formulas, Graphs and Notation''.}  
+of $f$.\footnote{\kern 0.5pt \raise 0.5ex \hbox{\ddag}}{See the appendix ``Functions, Formulas, Graphs, and Notation''.}  
 We call $f'$ the \index{derivative} of $f$.
 We say that we {\it \index{differentiate}\/} $f$ to get $f'$.
 
@@ -405,8 +405,8 @@ to each point $(x,f(x))$ is just the graph of
 $f$. Therefore, the slope of the tangent line (\index{derivative}) is just the \index{slope} 
 of the graph of $f$ which is $m$. So, $f'(x) = m$.
 
-In each case we avoided the \index{limiting process} because the graph of the 
-functions {\it were already\/} the \index{tangent}s to the function. 
+In each case we avoided the \index{limiting process} because the graphs of the 
+functions {\it were already\/} the \index{tangent}s to the functions. 
 This is not so for more complicated functions.
 
 \section{Computing a Non-Trivial Derivative}
@@ -420,7 +420,7 @@ we will have to use
 the \index{approximating tangent line}s to compute the answer. Let 
 $\{h_n\}_{n=1}^{\infty}$ be a sequence of numbers which tend to $0$ and have the property that 
 $h_n \ne 0$ for all $n$.
-Let us compute, for a given $n$, the slope of the $n{\rm th}$ \index{approximating tangent}. 
+Let us compute, for a given $n$, the slope of the $n^{\rm th}$ \index{approximating tangent}. 
 This is given by $f(x+h_n) - f(x) \over h_n$ which is
 $$
 (x + h_n)^2 - x^2 \over h_n
@@ -805,13 +805,13 @@ It's really a kind of \index{pattern recognition}.
 \example{Suppose $f(x) = (1 + x + 5x^2) (1 - x^2)$. Find $f'(x)$.}
 
 We first check to see if this function is one of our base functions.
-Currently, we only recognize the set of \index{polynomial}s as our base set.
+Currently, our base set is the set of \index{polynomial}s and power functions.
 So, this is not
 a base function. Next, we check to see if $f$ can be decomposed into one of
 the above patterns. Yes, $f$ can be written as the product of
 two functions, $g$ and $h$, where
 $g(x) = (1 + x + 5x^2)$ and $h(x) = 1 - x^2$. Do we know how to compute the 
-derivative of $g$ or $h$? Yes, each of these are polynomials and we have 
+derivative of $g$ or $h$? Yes, each of these is a polynomial and we have 
 a formula for computing their derivatives. So, using the \index{product rule} we have
 $$
 \eqalign{
@@ -894,7 +894,7 @@ function base $b$, $\log_b$. The logarithm only makes sense for
 positive inputs, so 
 throughout our computations, $x$ is assumed positive.
 The derivative of this function at $x$ is the limit --
-if it exists -- of $\lim_{n \rightarrow \infty} \bigl(\log_b(x+h_n) - \log_b(x)\bigr) / h_n$.
+if it exists -- $\lim_{n \rightarrow \infty} \bigl(\log_b(x+h_n) - \log_b(x)\bigr) / h_n$.
 Here $\{h_n\}_{n=1}^\infty$
 is a \index{sequence} which converges to $0$ with the property that $h_n \ne 0$ for all $n$.
 This may be written as $\bigl(\log_b\bigl(x (1 + h_n/x)\bigr) - \log_b(x)\bigr) 
@@ -911,7 +911,7 @@ limit through these functions\footnote{\kern 0.5pt \raise 0.5ex \hbox{\ddag}}%
 {A continuous function, $f$,
 has the following property: If $\lim\limits_{n\rightarrow \infty} x_n = x$ then
 $\lim\limits_{n\rightarrow \infty} f(x_n) = f(\lim\limits_{n\rightarrow \infty} x_n)
-= f(x)$. We say in this case that the limit passes through $f$. See again, appendix C 
+= f(x)$. We say in this case that the limit passes through $f$. See again the appendix ``Infinite Sequences and Limits'' 
 for a discussion of continuous functions.} yielding 
 $\log_b\left[\lim_{n\rightarrow \infty}(1 + h_n/x)^{x/h_n}\right]^{1/x}$. It turns out that
 the limit
@@ -1193,7 +1193,7 @@ flat points.}
 \enum{Found an {\it algebraic\/} way to compute the \index{derivative} (at {\it all\/} points) for a certain class of functions.}
 \enum{{\it Extended\/} this class to a much larger one by finding formulas for the derivative of 
 linear combinations, products, division, or composition of functions we already know how to differentiate.}
-\enum{Now finding the maximum of a {\it nice\/} function can be found from a handful of candidate values:
+\enum{Now the maximum of a {\it nice\/} function can be found from a handful of candidate values:
 the end points and the points where $f'(x) = 0$ (together with any sharp corners, where
 $f'$ fails to exist) -- {\bf this is often easy\/}.}
 \endEnum

@@ -36,7 +36,7 @@ placed after domino $D_1$ so that when $D_1$ falls $D_2$ falls. In general,
 if domino $D_k$ falls then $D_{k+1}$ falls as well, if $1\le k< n$. 
 Now you ask the newcomer: 
 ``Without looking into the room with the dominoes, if I told you that the 
-first domino, $D_1$, has fallen, what can you say about the rest of dominoes?''
+first domino, $D_1$, has fallen, what can you say about the rest of the dominoes?''
 So, you've given the newcomer two facts:
 \beginEnum
 \enum{Domino $D_1$ has fallen.}
@@ -164,7 +164,7 @@ We know the derivative of the function $x$; it is $1$.
 What is the derivative of $x^n$ when $n$ is an integer? We stated earlier in the book 
 that the answer is $(x^n)^\prime = n\, x^{n-1}$. We can use Mathematical 
 Induction to show this for $n\ge1$. Let $P_n$ be the statement: 
-``$(x^n)^\prime = n \, x^{n-1}$'' First, 
+``$(x^n)^\prime = n \, x^{n-1}$''. First, 
 $(x^1)^\prime = x^\prime = 1$; while $1 x^{1-1} = 1 * x^0 = 1 * 1 = 1$. 
 So, $P_1$ is true.
 We {\it assume\/} now for any $k$ ($k\ge1$), $P_k$ is true and try to show $P_{k+1}$ is true.
@@ -190,11 +190,11 @@ $$
 (x^{-(k+1)})^\prime = (x^{-1} x^{-k})^\prime = (x^{-1})^\prime x^{-k}
 + x^{-1} (x^{-k})^\prime
 $$ 
-The last statement is true by the product rule. Using the assumed truth of $P_1$ and $P_k$ we may write
+The last statement is true by the product rule. Using $P_1$ and the assumed truth of $P_k$ we may write
 $$
 (x^{-(k+1)})^\prime = -1x^{-1-1} x^{-k}
 + x^{-1} (-kx^{-k-1}) = -x^{-k-2} - kx^{-k-2} = -(k+1) x^{-(k+1) - 1}
 $$
 We have just shown that $P_{k+1}$ is true given that $P_k$ is true. By mathematical induction $P_n$ must be true for $n\ge 1$.
-The only thing we left out was the proof that $P_1$ is true. We leave this as an exercise for the reader.
+The only thing we left out was the proof that $P_1$ is true. We leave this as an exercise for the reader (a solution is given in the appendix ``Answers to the Exercises'').
 

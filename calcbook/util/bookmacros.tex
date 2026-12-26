@@ -114,7 +114,7 @@
 
 % End table of contents processing. Write contents to file \tocfile.
 \def\endbook{%
-   \immediate \write \tocfile 
+   \write \tocfile 
    {\noexpand\endgroup
       ^^J
       \noexpand\vfil
@@ -133,17 +133,18 @@
 \footline={\ifnum \pageno = 0 \hfil\else \tenit \hfil\folio\hfil\fi}
 \headline={\ifnum \count6 = 0 \hfil\else \hfil {\header \firstmark}\fi}
 
-% A section header. 
+% A section header. (The contents entry is written when the page is shipped
+% out, not immediately, so that it records the page the heading lands on.)
 \def\section#1{\vskip .25 in 
   \goodbreak 
   \leftline{\xmplbx #1}\mark{#1}
   \count6=\count3 % Enable running header once a section has appeared.
-  \immediate\write \tocfile 
+  \write \tocfile 
   {\vskip .025in 
   \noexpand\line{{\noexpand \hskip .2in {\sectioncont #1}\/}
   \noexpand\dotting \number\pageno}
   \vskip .025in}
-  \smallskip
+  \nobreak\smallskip
   }%
 
 % A back-matter header (References, Index): typeset like a section, but
@@ -152,19 +153,19 @@
   \goodbreak 
   \leftline{\xmplbx #1}\mark{#1}
   \count6=\count3
-  \immediate\write \tocfile 
+  \write \tocfile 
   {\vskip .1in
   \noexpand\line{{\chapcont #1}%
   \noexpand\dotting \number\pageno}
   \vskip .1in}
-  \smallskip
+  \nobreak\smallskip
   }%
 
 % A subsection header. 
 \def\subsection#1{\vskip .15 in 
   \goodbreak 
   \leftline{\sxmplbx #1}\mark{#1} 
-  \smallskip
+  \nobreak\smallskip
   }%
 
 % Chapter macro. If at first chapter set \pageno to 1.
