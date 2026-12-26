@@ -1,0 +1,452 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Applying the Math Education Framework to Organic Chemistry}
+\author{R. Scott McIntire}
+\date{Dec 26, 2026}
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{7.5in}
+\setlength{\hoffset}{-0.75in}
+\setlength{\voffset}{-0.75in}
+
+\setlength{\parindent}{0.0in}
+\setlength{\parskip}{0.5\baselineskip}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A framework for mathematics education was developed around three layers:
+the {\em Player Principle\/} (new material must appear as a recognizable
+variant of a strategy the student already possesses), {\em Same Game,
+Bigger Board\/} (this is possible because a small number of strategic
+moves recur at every level of abstraction), and a concrete set of
+{\em strategic moves\/} --- together with an implementation discipline:
+open with a problem the reader can feel, name which game is being played,
+introduce machinery only when a question demands it, and after each new
+level, show the table.  This paper tests the framework on a subject
+deliberately ``distant'' from mathematics: organic chemistry.  We ask
+four questions.  Why is the periodic table natural rather than a parts
+catalog?  Why does the chemistry of life revolve around carbon, hydrogen,
+and oxygen rather than, say, silicon?  What are the major themes of the
+subject?  And how much memorization can be avoided?  The transplant
+succeeds, we argue, because the framework was never about mathematics ---
+it was about keeping the student a player.
+\end{abstract}
+
+\section{The Framework, Transplanted}
+\label{sec:framework}
+
+The claim being tested: the framework is not about mathematics per se.
+It is about how humans stay {\em players\/} in any deep subject:
+
+\begin{enumerate}
+\item {\bf Player Principle} (psychology): new material must appear as a
+  recognizable variant of a strategy the student already possesses.
+\item {\bf Same Game, Bigger Board} (structural claim): this is possible
+  because a small number of strategic moves recur at every level of the
+  subject.
+\item {\bf A small set of Moves} (content): the specific recurring
+  moves --- which must be {\em discovered in the subject}, not imported
+  from math.
+\end{enumerate}
+
+Plus the implementation discipline: open with a problem the reader can
+feel; name which game is being played; introduce machinery only when a
+question demands it; after each new level, {\em show the table}.
+
+Chemistry turns out to have an advantage math doesn't: {\bf its central
+organizing table is literal.}
+
+\section{The Periodic Table: Natural, Not a Parts Catalog}
+\label{sec:table}
+
+\subsection{The problem the reader can feel}
+
+By 1869 chemists knew roughly 63 elements --- a zoo.  Sodium explodes in
+water; chlorine is a poison gas; combine them and you get table salt.
+Is there any order here, or is chemistry destined to be a catalog of
+unrelated facts?
+
+Mendeleev sorted the elements by atomic weight and noticed that
+{\bf chemical personality recurs periodically}: lithium, sodium,
+potassium (soft, violently reactive metals); fluorine, chlorine, bromine
+(reactive gases and liquids that grab one electron).  He folded the list
+into rows so that like fell under like.  (The inert gases --- helium, neon,
+argon --- were not yet known.  When they were discovered in the 1890s they
+slotted into the table as a whole new column: one more confirmation that
+the structure was real.)
+
+The decisive evidence that this structure is {\em natural\/} ---
+discovered, not imposed --- is that it {\bf predicted}.  Mendeleev left
+gaps and forecast the properties of ``eka-silicon'': density about 5.5,
+a gray metal, oxide of the form XO$_2$.  Germanium was found in 1886:
+density 5.32, gray metal, oxide GeO$_2$.  A random collection of
+irreducibles cannot predict its own missing members.  The elements are
+not the irreducibles of chemistry; they are {\em composites of something
+deeper}, and the table's periodicity is that deeper structure showing
+through.
+
+\subsection{Discovering orbitals the way a player would}
+
+The standard presentation hands students s, p, d, f orbitals as a
+pronouncement from on high --- exactly the ``audience member of a magic
+act'' failure mode.  But the orbital structure is a recognizable variant
+of something students already know: {\bf standing waves}.
+
+\begin{itemize}
+\item {\bf A guitar string} (1D): clamp both ends, and only certain
+  vibrations survive --- those fitting a whole number of
+  half-wavelengths.  One boundary condition, one integer $n$.  The
+  integer is not decreed; it {\em falls out\/} of the constraint.
+\item {\bf A drumhead} (2D): clamp the rim, and the allowed modes now
+  need {\bf two} integers --- one counting radial rings, one counting
+  angular wedges.  Same game, bigger board.
+\item {\bf An electron bound to a nucleus} (3D): quantum mechanics says
+  the electron is a standing wave in three dimensions.  It must be
+  normalizable (die off far away) and single-valued (close smoothly on
+  itself going around the nucleus).  Three dimensions, three integers:
+  $n$ (radial energy shell), $l$ (angular shape: $0, 1, 2, 3
+  \leftrightarrow$ s, p, d, f), and $m$ (orientation, $-l, \ldots, +l$).
+  The constraints force $l < n$ and $|m| \le l$.  Add spin (2 states)
+  and {\em count}:
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{c|c|c|c}
+shell $n$ & allowed $l$ (subshells) & orbitals $= \sum (2l+1)$ &
+$\times\, 2$ spins \\
+\hline
+1 & s          & 1             & {\bf 2}  \\
+2 & s, p       & $1+3 = 4$     & {\bf 8}  \\
+3 & s, p, d    & $1+3+5 = 9$   & {\bf 18} \\
+4 & s, p, d, f & $1+3+5+7 = 16$ & {\bf 32} \\
+\end{tabular}
+\end{center}
+
+The capacities $2, 8, 18, 32 = 2n^2$ are not memorized; they are
+{\em counted}, the same way a student counts modes of a string.  A
+student who has seen the string and the drumhead can say: ``Yeah --- I
+think I could have done that.''  Player.
+
+Add the one genuinely new fact --- the {\bf Pauli exclusion principle}
+(no two electrons share all four quantum numbers, so states fill up like
+seats) --- and the periodic table assembles itself: electrons stack into
+shells, and chemistry is done almost entirely by the {\em outermost,
+partially filled\/} shell.  Two elements with the same valence-shell
+pattern play the same chemistry.  That is what a column {\em is}.
+
+\subsection{The table shows the table}
+
+The implementation discipline says: after each new level, show the
+table.  The periodic table {\bf is} that table, literally drawn:
+
+\begin{itemize}
+\item the 2-column block on the left $=$ the s subshell
+  ($2l+1 = 1$ orbital $\times$ 2 spins);
+\item the 6-column block on the right $=$ p (3 orbitals $\times$ 2);
+\item the 10-column transition-metal block $=$ d ($5 \times 2$);
+\item the 14-column lanthanide/actinide block $=$ f ($7 \times 2$).
+\end{itemize}
+
+The table's {\em shape\/} is the quantum-number bookkeeping made
+visible.  Row $=$ which shell is filling; column $=$ how full the
+valence shell is.  Every large-scale chemical trend is then
+re-derivable rather than memorized: moving {\bf right} along a row,
+nuclear charge grows while the shell stays the same, so electrons are
+held tighter (atoms shrink, electronegativity and ionization energy
+rise); moving {\bf down} a column, a whole new shell is added outside
+the old ones (atoms grow, outer electrons are farther and better
+shielded, so they are held loosely).  Two gradients on one map replace
+hundreds of facts.
+
+({\em Honest wrinkle:\/} the filling order has exceptions --- 4s fills
+before 3d; chromium and copper break the pattern.  The framework's
+response: name the wrinkle, don't hide it.  The counting argument gives
+the structure; the exceptions are small corrections with their own
+physical story.)
+
+\section{Why Carbon? A Worked Example of Being a Player}
+\label{sec:carbon}
+
+``Life is carbon-based'' is usually delivered as a fact to memorize.
+But the table lets a student {\em derive\/} it --- and the sharpest way
+is to ask the natural objection: {\bf silicon sits directly below carbon
+in the same column, with the same four valence electrons.  Why not
+silicon life?}
+
+Same column, one row down --- the student already knows what that means:
+bigger atom, outer electrons farther out and more loosely held, longer
+and weaker bonds.  Now follow the consequences.
+
+\begin{enumerate}
+\item {\bf Carbon bonds to itself as strongly as to anything else.}
+  Approximate bond energies (kJ/mol): C--C 346, C--H 413, C--O 358 ---
+  all comparable.  So carbon chains, rings, and branches are stable
+  {\em but not inert\/}: an unlimited construction kit whose pieces can
+  still be rearranged at life's temperatures.
+  For silicon: Si--Si 226 versus Si--O 452.  Silicon bonds to oxygen
+  {\bf twice} as strongly as to itself.  In any oxygen- or water-bearing
+  world, silicon chains tear themselves apart to become Si--O networks:
+  silicates.  {\bf Rocks.}  Carbon skeletons survive in an oxygen world;
+  silicon skeletons become geology.
+
+\item {\bf Carbon does double bonds; silicon (essentially) can't.}
+  A $\pi$ bond requires two p orbitals to overlap side-by-side.
+  Carbon's compact 2p orbitals manage this; silicon's diffuse 3p
+  orbitals, held apart by the longer bond, barely touch.  Consequences:
+  \begin{itemize}
+  \item CO$_2$ is a small discrete molecule (two strong C$=$O bonds) ---
+    {\bf a gas} that dissolves in water and diffuses through cells.
+    SiO$_2$ can't make double bonds, so each silicon takes four
+    single-bonded oxygens in an endless network --- {\bf quartz}.  A
+    silicon organism would exhale sand.
+  \item No $\pi$ bonds means no C$=$C, no C$=$O carbonyl, no aromatic
+    rings, no conjugation --- the entire functional-group repertoire of
+    organic chemistry (Section~\ref{sec:themes}) is a gift of carbon's
+    small size.
+  \end{itemize}
+
+\item {\bf Carbon compounds are metastable --- the energy-storage sweet
+  spot.}  Sugar plus oxygen is thermodynamically downhill to CO$_2$ and
+  water, yet sugar sits on the shelf indefinitely: the reaction is
+  {\em kinetically trapped\/} until a catalyst opens a path.  Life runs
+  on exactly this gap --- energy stored in carbon compounds, released on
+  demand by enzymes.  Silicon chemistry misses the sweet spot on both
+  sides: silicates are already at the bottom (nothing left to burn), and
+  the reactive silicon hydrides burn or hydrolyze on contact.
+\end{enumerate}
+
+{\bf Hydrogen and oxygen} complete the trio for reasons the table also
+supplies.  Hydrogen is the minimal atom: one bond, tiny, the universal
+cap for carbon's leftover valences --- and when bonded to oxygen or
+nitrogen it forms {\em hydrogen bonds\/}: weak links (roughly 20 kJ/mol
+versus roughly 400 for covalent bonds) that can be made and broken at
+body temperature.  Life's information machinery (DNA base pairing,
+protein folding) runs on bonds weak enough to unzip.  Oxygen is the
+electron-hungry partner (electronegativity 3.44 versus carbon's
+2.55): it polarizes bonds --- making molecules water-soluble and
+creating the charged sites where reactions happen --- and the drop from
+C--H bonds to C$=$O and O--H bonds is the energy payout of respiration
+and combustion.
+
+The lesson for pedagogy: this entire argument uses only {\em position in
+the table\/} plus a handful of bond energies.  The student is not told
+why carbon; the student, holding the table, can work it out.  Player.
+
+\section{The Major Themes: Four Strategic Moves of Organic Chemistry}
+\label{sec:themes}
+
+Organic chemistry looks like the ultimate memorization subject: tens of
+millions of known compounds, hundreds of named reactions.  But like the
+roughly 15 years of math education, nearly all of it is organized by a
+small number of recurring strategic moves.  Here is the chemistry-native
+set, with the math parallels noted (parallels, not forced identities).
+
+\subsection{Move 1: Follow the Electrons}
+
+{\em (the master move --- the analog of Isolate and Invert)}
+
+Nearly every polar organic reaction is one event: {\bf an electron-rich
+site attacks an electron-poor site} (nucleophile attacks electrophile).
+The curved-arrow formalism is just bookkeeping for this single move.
+Substitution, elimination, addition, carbonyl chemistry, acid--base ---
+different boards, same game: find the electron-rich spot, find the
+electron-poor spot, push the arrow.
+
+\subsection{Move 2: The More Stable Intermediate Wins}
+
+{\em (reasoning by ranking --- the analog of Approximate, Then Take a Limit)}
+
+You almost never compute an energy in organic chemistry; you {\bf rank}
+them.  Resonance beats induction beats sterics; a tertiary carbocation
+beats secondary beats primary; the transition state resembles whatever
+it is close to in energy (Hammond).  Markovnikov's rule, elimination
+regiochemistry, aromatic substitution patterns --- all fall out of
+``which intermediate is lower?''  This is ballpark reasoning elevated to
+the core method of the subject: the slide-rule instinct, not the
+calculator.
+
+\subsection{Move 3: Choose the Right Picture}
+
+{\em (exactly Change the Representation)}
+
+The same molecule admits many drawings --- Lewis structure, resonance
+structures, hybrid-orbital picture, Newman projection, chair
+conformation, full molecular-orbital treatment.  These form a ladder of
+increasingly accurate, increasingly expensive models.  The chemist's
+move is to use the {\bf cheapest picture that answers the question}, and
+climb the ladder only when the cheap one fails (Lewis says benzene has
+alternating bonds; experiment says all six are equal; climb one rung to
+resonance).  Choosing the representation that makes the answer obvious
+{\em is\/} completing the square.
+
+\subsection{Move 4: Molecules Are Modular}
+
+{\em (exactly Exploit Linearity)}
+
+A molecule's chemistry is, to an excellent approximation, {\bf the sum
+of its functional groups' chemistries}.  An --OH behaves like an --OH
+whether it hangs on a two-carbon chain or on cholesterol.  Break the
+molecule into groups, know each group's small repertoire, superpose.
+This locality is why a subject with tens of millions of compounds fits
+in a one-year course at all --- it is superposition, chemistry's version
+of ``solve the pieces and add.''
+
+\subsection{Same Game, Bigger Board --- the unifying thread}
+
+The thread that runs the length of the subject is the generalization of
+{\bf acid--base chemistry}:
+
+\begin{itemize}
+\item proton transfer (Br{\o}nsted): a lone pair grabs an H$^+$ ---
+  first game, small board;
+\item electron-pair donation (Lewis): the lone pair can grab {\em any\/}
+  electron-poor atom, not just H$^+$ --- same game, every polar reaction
+  is now acid--base;
+\item frontier orbitals (HOMO--LUMO): the filled orbital of the
+  nucleophile pours into the empty orbital of the electrophile --- same
+  game, now deep enough to cover even the ``no-arrow'' pericyclic
+  reactions.
+\end{itemize}
+
+A student who really understands proton transfer, and is {\em told the
+thread explicitly}, remains a player through the entire mechanism
+curriculum.  When the thread seems to break (as with the PDE example in
+the math notes), the instructor's job is to reconnect it, not to shrug.
+
+\section{Memorization: What Can Be Derived, What Must Be Anchored}
+\label{sec:memory}
+
+Can memorization be avoided?  {\bf Mostly --- but not entirely, and the
+honest answer is part of the pedagogy.}
+
+\subsection{What dissolves under the four moves}
+
+The apparent bulk of the subject --- the named-reaction catalog ---
+compresses drastically.  All of carbonyl chemistry (Grignard additions,
+ester hydrolysis, amide formation, aldol, Claisen, \ldots) is one
+sentence: {\em a nucleophile attacks the carbonyl carbon; the variations
+are which nucleophile, whether a leaving group is present, and acid or
+base catalysis.}  A student holding the moves asks the player
+questions --- which spot is electron-rich?  which intermediate is more
+stable?  which picture makes it obvious?  which groups does this
+molecule contain? --- and re-derives at the blackboard what others
+memorize from flash cards.
+
+The calcbook preface's town analogy applies verbatim.  A student who
+learns organic chemistry as a reagent lookup table has memorized a
+street list with disconnected snapshots: a year later, the major roads
+are as forgotten as the minor ones.  A student who learned the moves
+learned the {\em layout of the town\/} --- and on returning years later
+(in biochemistry, in medicine) can re-derive the forgotten details, and
+adapt when the town has changed.  Forgetting is hierarchical only if
+the learning was.
+
+\subsection{The anchor set (chemistry's multiplication table)}
+
+Some content is genuinely empirical --- facts about our universe, not
+derivable at the blackboard.  The goal is not zero memory but a
+{\bf small anchor set plus trends}:
+
+\begin{itemize}
+\item the two periodic-table gradients (right $=$ tighter, down $=$
+  looser) --- from which electronegativity, size, and acidity trends
+  follow;
+\item a handful of pKa anchors (alkane $\approx 50$, terminal alkyne
+  $\approx 25$, alcohol/water $\approx 16$, phenol $\approx 10$,
+  ammonium $\approx 9$, carboxylic acid $\approx 5$, strong acids
+  $< 0$) --- from which ``which proton comes off?'' is interpolation;
+\item a coarse bond-energy hierarchy (the C versus Si story of
+  Section~\ref{sec:carbon} needed only five numbers);
+\item stability rankings (resonance $>$ induction $>$ sterics; tertiary
+  $>$ secondary $>$ primary);
+\item nomenclature --- a {\em language}, learned the way languages are:
+  by use, not by lists.
+\end{itemize}
+
+This mirrors arithmetic exactly: nobody derives $7 \times 8$ daily; you
+memorize a small table {\em because\/} it makes everything above it
+derivable.
+
+\subsection{The constraint that replaces the lesson}
+
+The slide-rule insight transplants directly.  The slide rule didn't
+teach estimation; it made estimation {\bf mandatory}.  Organic chemistry
+possesses the same well-designed constraint:
+
+\begin{quote}
+{\bf Never write a reaction as ``reagents $\to$ product.''  Always draw
+the mechanism, arrow by arrow.}
+\end{quote}
+
+A student permitted to write A $+$ B $\to$ C is memorizing a lookup
+table that will not survive the exam, let alone the year after.  A
+student required to push every arrow is {\em forced\/} to locate the
+electron-rich and electron-poor sites, forced to draw the intermediate
+and confront its stability, forced to track charge like the slide-rule
+user tracked magnitude.  Arrow-pushing is organic chemistry's slide
+rule: understanding develops through daily constrained use with real
+purpose --- not through a curriculum unit on ``mechanistic thinking.''
+
+\subsection{Honest difficulty}
+
+Chemistry has more irreducible empirical content than mathematics; the
+framework reduces the memory load to anchors and trends, it does not
+eliminate it.  Solvent effects, the aufbau exceptions, the places where
+sterics beat electronics --- these are real, and pretending everything
+is derivable would be the mirror image of the Common Core failure: a
+conceptual template imposed on material that sometimes just {\em is}.
+The player is told which parts of the board are empirical bedrock, so
+that being unable to derive them is not felt as a personal failure.
+
+\section{Summary Table --- the Framework Across the Two Subjects}
+\label{sec:summary}
+
+\begin{center}
+\begin{tabular}{p{1.8in}|p{2.05in}|p{2.05in}}
+{\bf Framework element} & {\bf Mathematics (calcbook)} &
+{\bf Organic chemistry} \\
+\hline
+Opening problem (problem-driven development) & e.g., population growth $\to$ difference eq &
+63-element zoo $\to$ is there order? \\
+The ``natural'' structure & same moves recur across abstraction levels &
+periodicity from standing-wave counting $+$ Pauli \\
+Show the table & scalar $\to$ vector $\to$ matrix $\to$ function &
+the periodic table itself; the blocks are the subshells \\
+Master move & Isolate and Invert &
+Follow the Electrons (nucleophile $\to$ electrophile) \\
+Ballpark reasoning & Approximate, Then Take a Limit &
+The More Stable Intermediate Wins \\
+Re-representation & completing the square, Fourier &
+Lewis $\to$ resonance $\to$ orbital ladder \\
+Linearity & superposition of solutions &
+functional-group modularity \\
+Same game, bigger board & $Ax = b$ from $\mathbb{R}^n$ to function
+spaces & Br{\o}nsted $\to$ Lewis $\to$ HOMO--LUMO \\
+Constraint pedagogy & slide rule forces magnitude tracking &
+arrow-pushing forces electron tracking \\
+Anchor memory set & multiplication table &
+table gradients, pKa anchors, stability ranks \\
+Honest difficulty & choosing the right simple instance &
+irreducible empirical facts (bond energies, solvents) \\
+\end{tabular}
+\end{center}
+
+The transplant test passes.  The framework survives the distance because
+it was never about mathematics --- it was about keeping the student a
+player: a small move-set made explicit, each new level introduced as a
+variant of a known game, tables shown rather than left to infer, and
+constraints (not templates) doing the daily teaching.
+
+The education-literature anchors cited in the calcbook preface
+transplant along with it: the standing-wave route to orbitals is
+Freudenthal's {\em guided reinvention\/}; introducing the quantum
+numbers only when the periodicity puzzle demands them is Harel's
+{\em intellectual need\/}; and the four moves of
+Section~\ref{sec:themes} are a {\em habits of mind\/} organization of
+chemistry rather than a topics organization.  None of these authors were
+writing about chemistry either --- which is the point.
+
+\end{document}
