@@ -317,7 +317,7 @@ on the functions
 from $R^n$ to $R^m$ we need to understand the linear functions, on these
 spaces and their representations -- matrices.
 
-\section{Extension to $f:R^\infty \rightarrow R$}
+\section{Extension to Function Spaces: $J: H \rightarrow R$}
 A mass hangs from a spring. Between two observed configurations, nature
 moves it along one particular trajectory out of all the conceivable ones.
 Which one -- and why that one? Physics has a remarkable answer (Hamilton's
@@ -339,9 +339,7 @@ the space $H$ is infinite dimensional.%
 \footnote{The notation $\{\sin(n x)\}_{n=1}^\infty$ is sloppy, we should instead write:
 $\{f_n\}_{n=1}^\infty$ where $f_n$ is the function defined by $f_n(x) = \sin(n x)$.}
 
-We define the derivative of $J$ as before, the best linear approximation:%
-\footnote{We write $o(h)$ as the left over higher order terms and do not create new
-function names, even though from equation to equation, the $o(h)$ functions may change.}
+We define the derivative of $J$ as before, the best linear approximation:
 \begin{align}
   J(y + h) = J(y) + DJ(y)(h) + o(h)
 \end{align}
@@ -551,7 +549,7 @@ Using \eqref{uniq} we find that
 \end{align}
 We ignored a few technical details -- when $h$ is small in our distance measure is
 $h^\prime$ small? However, the point is that as far away as we are from the scalar
-case, the essence of the calculations are the same -- identify the linear thing
+case, the essence of the calculations is the same -- identify the linear thing
 acting on a small change to the input, $h$, and show that what remains are
 ``higher order''{} terms.
 

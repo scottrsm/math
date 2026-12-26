@@ -123,7 +123,8 @@ The simplest assumption about the heat is that it is
 proportional to temperature:\footnote{\raise 0.5ex \hbox{\ddag}}{%
 The temperature of a substance is proportional to the average kinetic energy of the
 material's molecules. When we refer to heat we mean the heat density, the
-amount of heat energy per unit volume. The constant $c$ used here is the
+amount of heat energy per unit volume (per unit length, in the
+one-dimensional setting of this subsection). The constant $c$ used here is the
 {\it volumetric\/} heat capacity (energy per unit volume per kelvin),
 equal to $\rho \, c_p$ where $\rho$ is the mass density and $c_p$ is the
 specific heat per unit mass. We will follow common practice and refer to
@@ -313,7 +314,10 @@ which we assume exists on the interval $[0,T)$ for every ${\bf x}_0$.
 equation -- the velocity field of the flow -- and no longer the heat flux
 of the previous section.)
 By the uniqueness of solutions, for each $t \in [0,T)$ the map
-${\cal X}(t; \cdot): R^n \to R^n$ is invertible. If $X$ is a random variable with 
+${\cal X}(t; \cdot): R^n \to R^n$ is invertible. We also assume ${\bf f}$
+is smooth enough that this map is continuously differentiable in the
+initial point (the standard result on smooth dependence on initial
+conditions), since we differentiate it below. If $X$ is a random variable with 
 probability density function $P_X({\bf x})$, then we wish to compute 
 the probability density function of the random variable induced by 
 applying the transformation
@@ -573,7 +577,8 @@ $$
 \nabla \cdot \big( A({\bf x}) \nabla p(\tau, {\bf x}) \big) \Big) \, d{\bf x}
 & = 0 & (18) \cr}
 $$
-Since this is true for all $\tau \in [0, t]$; and, $t$ and 
+Since this is true for all $\tau \in [0, T)$ -- in particular for
+$\tau = t$ -- and $t$ and 
 $\Omega_t = \widehat \Omega$ are arbitrary, we may write
 the Fokker-Planck equation governing the evolution of the density $p$
 from its initial value $P_X({\bf x})$:\footnote{\raise 0.5ex \hbox{\dag}}

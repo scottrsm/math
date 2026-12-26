@@ -3,7 +3,7 @@
 
 \title{Why Lebesgue Integration}
 \author{R. Scott McIntire}
-\date{Aug 11, 2026}
+\date{Dec 26, 2026}
 \setlength{\textwidth}{6.5in}
 \setlength{\textheight}{7.5in}
 \setlength{\hoffset}{-0.75in}
@@ -255,7 +255,7 @@ integral calculus.
 Riemann integration was all about chopping up the {\em Domain\/} of a function 
 into a partition of finite intervals and then showing that the difference 
 between the upper and lower Darboux sums of the partition 
-go to zero as the partition is refined. Basically, approximating the function 
+goes to zero as the partition is refined. Basically, approximating the function 
 with step functions.
 
 Let's go the other way, based on the example from the previous section, rather 
@@ -441,7 +441,7 @@ By this we mean sets must be well behaved
 in the sense that the length of a set and the length of its ``complement'' 
 must add up to their union. 
 
-But why all the fuss about the intersection with ``any set $X$''.
+But why all the fuss about the intersection with ``any set $X$''?
 Why not just say that $C$ and its complement add up properly?
 The problem is that the complement of $C$ might have infinite length, because
 the ambient space containing $C$ is infinite.
@@ -451,18 +451,10 @@ of the ambient space: length(C) + $\infty$ = $\infty$ -- a useless statement.
 This won't distinguish any sets as being special; that is, it won't help
 us filter out the badly behaving sets.
 
-What we want to say, just like the combs from the
-previous section, is that the measure of $C$ added with the measure of its 
-``natural complement'' -- coming from a ``natural'' bounding box -- 
-gives back the measure of the bounding box.
-Without some restriction, the complement could be 
-an infinitely large set.
-
-The problem now becomes: ``What is the `natural' bounding box for the set $C$?''
-Unfortunately, this is virtually impossible to say with any precision.
-
-We can get around this problem by requiring that it be true for {\em all\/}
-bounding boxes.%
+This is exactly the entrepreneur's predicament from the previous section:
+the honest statement needs a ``natural'' bounding box for $C$, and no one
+can say precisely what that is. The way out is the one he considered:
+require the identity for {\em all\/} bounding boxes.%
 \footnote{A pleasant fact: for subsets of a bounded interval, testing against
 the single box $X = [0,1]$ turns out to be {\em equivalent\/} to
 Carath\'eodory's condition for Lebesgue outer measure -- this was, in
@@ -471,8 +463,8 @@ essence, Lebesgue's original definition, via inner measure.  The
 measures where no natural box exists.}
 And now, we see what ``X'' accomplishes in the definition of
 measurability, (\ref{caratheodory}). The ``X'' in this definition is a stand-in for 
-{\em all\/} bounding boxes; but this includes, in particular, the/any 
-bounding boxes that might be considered ``natural''. 
+{\em all\/} bounding boxes; but this includes, in particular, any 
+bounding box that might be considered ``natural''. 
 Consequently, (\ref{caratheodory}) provides an unambiguous definition to filter out 
 sets that behave badly, while cleanly avoiding 
 the problem of the definition of a set's bounding box.
@@ -544,8 +536,8 @@ save the day. We need only do the difficult work of verifying the restriction
 condition, (\ref{caratheodory}), on simple ``base'' sets and then we can claim that 
 sets formed by complicated set operations on the base sets are automatically 
 measurable sets. If we choose the simple base sets 
-to be the collection of open and closed intervals, we have a collection that 
-is easy to show satisfy (\ref{caratheodory}), and yet provide a wealth of complex sets
+to be the collection of open and closed intervals, we have a collection whose members 
+are easy to show satisfy (\ref{caratheodory}), and which yet provides a wealth of complex sets
 via set operations.
 
 With a healthy collection of measurable sets we can define ``measurable functions''

@@ -14,7 +14,7 @@
 
 \title{Constructing Diversification Constraints}
 \author{R. Scott McIntire}
-\date{Aug 11, 2026}
+\date{Dec 26, 2026}
 
 \begin{document}
 
@@ -77,8 +77,9 @@ Uryasev~\cite{rockafellar-uryasev} in that setting.
 This reformulation is classical --- it appears in Ogryczak and
 Tamir~\cite{ogryczak-tamir}; see also Boyd and
 Vandenberghe~\cite{boyd}, Exercise~5.19 --- but the derivation below is self-contained.
-The route is a {\it change of representation\/}, made three times: the
-sorted sum becomes a $0$--$1$ integer program; the integer program
+The route is a {\it change of representation\/}, made four times: the
+sorted sum becomes a maximum over subsets of size $k$; that maximum
+becomes a $0$--$1$ integer program; the integer program
 becomes a continuous linear program; and the linear program is traded for
 its {\it dual\/}.  Each trade is forced by a defect of {\it shape\/} in
 the current description; the table at the end of the paper collects the
