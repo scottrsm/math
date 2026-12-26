@@ -285,7 +285,7 @@ $$
 f(x) - f(a) &= f'(a) (x - a) + f''(a) {(x - a)^2 \over 2} + \int_a^x f^{(3)}(\mu_3) {(s-a)^2 \over 2}\, ds \cr
 }
 $$
-Pulling the constant $f^{(3)}(\mu_3)$ outside of the integral, the above becomes
+Treating $f^{(3)}(\mu_3)$ as a constant and pulling it outside of the integral, the above becomes
 $$
 \eqalign{
 f(x) - f(a) &= f'(a) (x - a) + f''(a) {(x - a)^2 \over 2} + f^{(3)}(\mu_3) \int_a^x {(s-a)^2 \over 2}\, ds \cr
@@ -321,11 +321,13 @@ it: a bound on the size of $f^{(n)}$ over the interval is enough to fence in
 the error. This is the same game we have been playing since the discrete
 chapters: reconstruct the whole from its rates of change.
 
-Our derivations for Taylor's Theorem in the cases $n=2$ and $n=3$ are not correct 
-since we assumed at each stage that the various ``$\mu$'' were the 
-same. A mathematically correct derivation can be found in the appendix on Taylor's Theorem. The 
-derivation has the same structure as our derivation above but uses a generalization 
-of the \index{Mean Value Theorem} to prove the result. One can also show without much work that 
+Our derivations for Taylor's Theorem in the cases $n=2$ and $n=3$ are not correct. 
+At the first stage we assumed that the various ``$\mu$'' were the 
+same; at the second we pulled $f^{(3)}(\mu_3)$ out of an integral as if it were a
+constant, although $\mu_3$ changes with the variable of integration.
+A mathematically correct derivation can be found in the appendix on Taylor's Theorem. It
+takes a different route -- repeated Integration by Parts -- and uses a generalization 
+of the \index{Mean Value Theorem} once, at the end, to prove the result. One can also show without much work that 
 the formula is true when $x$ is less than $a$:
 
 \proclaim Corollary. If $f$ is a function such that $f^{(n)}$ exists 

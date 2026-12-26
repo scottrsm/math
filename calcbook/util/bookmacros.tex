@@ -146,6 +146,20 @@
   \smallskip
   }%
 
+% A back-matter header (References, Index): typeset like a section, but
+% listed in the table of contents at the chapter level.
+\def\backsection#1{\vskip .25 in 
+  \goodbreak 
+  \leftline{\xmplbx #1}\mark{#1}
+  \count6=\count3
+  \immediate\write \tocfile 
+  {\vskip .1in
+  \noexpand\line{{\chapcont #1}%
+  \noexpand\dotting \number\pageno}
+  \vskip .1in}
+  \smallskip
+  }%
+
 % A subsection header. 
 \def\subsection#1{\vskip .15 in 
   \goodbreak 

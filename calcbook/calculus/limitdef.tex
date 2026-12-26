@@ -489,7 +489,9 @@ $$
 \cos(\theta) \le \frac{\sin(\theta)}{\theta} \le \frac{1}{\cos(\theta)}
 $$
 A similar argument shows that the relation holds when $\theta$ is negative and larger 
-than $-\pi/2$. We may replace $\theta$ with the $n^{\rm th}$ element of our sequence $h$ giving:
+than $-\pi/2$. Since $h_n$ tends to $0$, for all $n$ far enough out we have
+$|h_n| < \pi/2$ (the terms before that do not affect the limit), and for those $n$
+we may replace $\theta$ with the $n^{\rm th}$ element of our sequence $h$ giving:
 $$
 \cos(h_n) \le \frac{\sin(h_n)}{h_n} \le \frac{1}{\cos(h_n)}
 $$
