@@ -281,6 +281,8 @@ until only $10$\% of the original amount remains? (First use the half-life to
 find $r$, as in the subsection above.)}
 
 \section{Summary}
+\rebuildcue
+
 The strategy of this chapter is the one we have been playing since first-year
 algebra: {\it isolate and invert\/}. We isolate the unknown function under the
 derivative operator $d/dt$ -- multiplying by an {\it integrating factor\/}
@@ -324,6 +326,61 @@ built for. Then check that {\it any\/} combination
 $A\sin(t) + B\cos(t)$ is also a solution -- the {\it exploit linearity\/}
 move (superposition) once more, just as it was for the two Fibonacci
 solutions $\lambda_1^n$ and $\lambda_2^n$.}
+
+\section{Back to the Discrete: Euler's Method}
+Suppose we had {\it not\/} been handed the solution $\sin(t)$. Most
+differential equations do not come with a formula for their solution, and
+then the first chapter of this book comes to the rescue: a derivative is a
+limit of difference quotients, so for a small time step $h$ we may replace
+each derivative by a difference divided by $h$ and let a computer do the
+rest. This is called {\it \index{Euler's method}\/}.
+
+Write $x'' + x = 0$ as two first order equations by naming the velocity:
+$x' = v$ and $v' = -x$. Replacing $x'$ by $\Delta x_n / h$ and $v'$ by
+$\Delta v_n / h$ gives a pair of difference equations,
+$$
+x_{n+1} = x_n + h\, v_n \qquad\qquad v_{n+1} = v_n - h\, x_n
+$$
+which march forward from any starting position and velocity. Start as the
+sine does, $x_0 = 0$ and $v_0 = 1$, and march to time $t = 1$:
+
+\bigskip
+\centerline{\vbox{\halign{\quad\hfil#\hfil\quad&\quad\hfil#\hfil\quad&\quad\hfil#\hfil\quad&\quad\hfil#\hfil\quad\cr
+{\bf step} $h$&{\bf steps to} $t=1$&{\bf computed} $x$&{\bf error}\cr
+\noalign{\smallskip\hrule\smallskip}
+$0.1$&$10$&$0.8825$&$0.0410$\cr
+$0.01$&$100$&$0.8457$&$0.0042$\cr
+$0.001$&$1000$&$0.8419$&$0.0004$\cr
+}}}
+\bigskip
+
+The true value is $\sin(1) = 0.8415$. Each time the step shrinks by a factor
+of ten so does the error: the discrete answer closes in on the continuous
+one, exactly as the difference quotient closes in on the derivative. The
+book began by differencing data to understand motion; it ends by using
+differences to {\it produce\/} motion from a law. The discrete board was
+never just a warm-up.
+
+\section{Mixed Problems}
+Every exercise so far sat next to the tool it needed. These do not, and that
+is the point: real problems arrive unlabeled. Before working each one, say
+which move it calls for. They draw on the whole book; answers are in the
+appendix ``Answers to the Exercises''.
+
+\exercise{Find a formula for $\sum_{n=1}^N (2n + 1)$.}
+
+\exercise{Compute $\int_0^1 x\, e^x \, dx$.}
+
+\exercise{Find the maximum of $f(x) = x\, e^{-x}$ on the interval $[0,3]$.}
+
+\exercise{Without a calculator, estimate $(1.02)^{10}$ with a tangent line.
+Then use the next term of Taylor's Theorem to bound how far off the estimate
+can be.}
+
+\exercise{Solve the difference equation $x_{n+1} = 2\, x_n + 1$ with
+$x_0 = 0$. Then solve the differential equation $p'(t) = p(t) + 1$ with
+$p(0) = 0$. Compare the two answers, and explain the resemblance using the
+dictionary of this chapter.}
 
 \section{What's Left}
 A \index{differential equation} is effectively any equation which involves a \index{derivative}. Obviously, they can

@@ -215,6 +215,42 @@ $\cos'' = -\cos$. In both cases $x'' + x = 0$. For the combination
 $x(t) = A \sin(t) + B \cos(t)$, linearity of differentiation gives
 $x''(t) = -A \sin(t) - B \cos(t) = -x(t)$, so again $x'' + x = 0$.
 
+\ans{7.5} {\it Isolate and invert\/}, on the discrete board: recognize the
+summand as a difference. Since $\Delta n^2 = 2n + 1$, the sum telescopes:
+$\sum_{n=1}^N (2n+1) = (N+1)^2 - 1 = N^2 + 2N$. (Linearity with the formula
+for $\sum n$ gives the same thing: $N(N+1) + N$.)
+
+\ans{7.6} A product of two different kinds of function: Integration by
+Parts, with $f(x) = x$ and $g'(x) = e^x$. Then
+$\int_0^1 x\, e^x \, dx = x\, e^x \big|_0^1 - \int_0^1 e^x \, dx
+= e - (e - 1) = 1$.
+
+\ans{7.7} A maximum on an interval: compare the end points with the points
+where $f' = 0$. By the product rule
+$f'(x) = e^{-x} - x\, e^{-x} = (1 - x)\, e^{-x}$, which is zero only at
+$x = 1$. The candidates are $f(0) = 0$, $f(1) = 1/e \approx 0.368$, and
+$f(3) = 3\, e^{-3} \approx 0.149$. The maximum is $1/e$, at $x = 1$.
+
+\ans{7.8} {\it Approximate\/}: with $f(x) = x^{10}$ we have $f(1) = 1$ and
+$f'(1) = 10$, so $(1.02)^{10} \approx 1 + 10 \times 0.02 = 1.2$. The error
+is $f''(\mu)\, (0.02)^2 / 2$ for some $\mu$ between $1$ and $1.02$; since
+$f''(x) = 90\, x^8$ and $(1.02)^8 < 1.2$, the error is positive and less
+than $108 \times 0.0002 = 0.0216$. (The true value is $1.2190$, an error of
+$0.0190$.)
+
+\ans{7.9} For the difference equation, a first order one: the summing factor, or simply
+the loan formula with $1 + r = 2$ and the payment's sign reversed. Either
+way $x_n = 2^n - 1$. Check: $2\,(2^n - 1) + 1 = 2^{n+1} - 1$, and
+$x_0 = 0$.
+
+For the differential equation, group the unknowns, $p' - p = 1$, and multiply by the integrating
+factor $e^{-t}$: $\bigl( e^{-t}\, p(t) \bigr)' = e^{-t}$. Integrating from
+$0$ to $t$ gives $e^{-t}\, p(t) = 1 - e^{-t}$, so $p(t) = e^t - 1$. The
+resemblance to $2^n - 1$ is the dictionary at work: the difference equation
+says $\Delta x_n = x_n + 1$, the same law with
+$\Delta$ in place of $d/dt$; geometric growth $2^n = (1 + 1)^n$ on one
+board is exponential growth $e^{t}$ on the other.
+
 \section{The Exercise Left to the Reader in Appendix D}
 The appendix on Mathematical Induction left one claim unproved:
 $(x^{-1})' = -x^{-2}$ for $x \ne 0$. From the definition, for a sequence
