@@ -16,7 +16,7 @@
 
 \title{Where does the Dot Product Come From?}
 \author{R. Scott McIntire}
-\date{Nov 21, 2026}
+\date{Dec 26, 2026}
 
 \begin{document}
 
@@ -530,7 +530,9 @@ We can write this more formally as:
 {\bf Theorem.} If ${\bf x} \in {\bf R}^2$ is a combination of unit-length
 orthogonal vectors ${\bf v}_1$ and ${\bf v}_2$, then that combination is:
 $$ {\bf x} = ({\bf x} \cdot {\bf v}_1 ) {\bf v}_1 + ({\bf x} \cdot {\bf v}_2 ) {\bf v}_2 $$
- 
+(The ``if'' is a hypothesis we will not need to keep: the footnote below
+explains why {\em every\/} ${\bf x}$ is such a combination.)
+
 
 If it is the case that in ${\bf R}^n$ we have $n$ vectors of unit length and which 
 are all orthogonal to each other, then by the same reasoning 
@@ -581,8 +583,11 @@ Just as before, we solve to find $u_1^*$, $u_2^*$ that minimize the above.
 This occurs when the {\em partial\/} derivatives with respect to $u_1$ and $u_2$ are $0$.
 Since the distance can be written in terms of the dot product we may 
 rewrite this minimization problem as:%
-\footnote{We are assuming that the mountain is represented by a plane that 
-goes through the origin.}
+\footnote{We are treating the mountainside as a plane through the origin.
+The second half of this costs nothing: if the plane instead passes through
+a base point ${\bf p}_0$, subtract ${\bf p}_0$ from everything -- the same
+shift that turned ${\bf p}_1$ into ${\bf p}_1 - {\bf p}_0$ in the car
+problem -- solve the problem at the origin, and add ${\bf p}_0$ back.}
 
 \be
   \min_{u_1,u_2} \left( {\bf p} - \left( u_1 {\bf v}_1 + u_2 {\bf v}_2 \right) \right) \cdot \left( {\bf p} - \left( u_1 {\bf v}_1 + u_2 {\bf v}_2 \right) \right) & & \nonumber
@@ -599,7 +604,11 @@ $g'(t) = 2 f'(t, {\bf a}) \cdot f(t, {\bf a})$.}
   -2 {\bf v}_2 \cdot \left({\bf p} -  \left( u_1 {\bf v}_1 + u_2 {\bf v}_2 \right) \right) & = & 0 
 \ee
 These two equations are the {\em normal equations\/} -- the reader who has
-met ``least squares'' has seen them before. They are solvable for any two
+met ``least squares'' has seen them before. (Written with the weighted
+inner product of the next section they become the equations of
+{\em weighted\/}, or generalized, least squares, which is how they appear
+in the companion paper ``Properties of a Linear Unbiased Minimum Variance
+Estimator''.) They are solvable for any two
 independent directions, but the system couples $u_1$ and $u_2$.
 If we use orthonormal vectors ${\bf v}_1$ and ${\bf v}_2$,
 the coupling vanishes and this simplifies greatly to:
