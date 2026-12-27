@@ -1,6 +1,7 @@
 \documentclass[12pt]{article}
 
 \usepackage{amsmath}
+\usepackage{array}
 \usepackage{tikz}
 \usepackage[font=small, labelfont=bf, margin=2em]{caption}
 
@@ -970,10 +971,10 @@ only onto subspaces that contain their own limit points. That is the
 subject of the companion paper ``Why Lebesgue Integration''.
 
 \begin{center}
-\begin{tabular}{l|l|l}
+\begin{tabular}{l|>{\raggedright\arraybackslash}p{0.4\textwidth}|l}
 {\bf What is dropped} & {\bf What goes wrong} & {\bf Where it leads} \\
 \hline
-positivity & no closest point; inequality reverses & special relativity \\
+positivity & ``closest'' loses its meaning; inequality reverses & special relativity \\
 the product & closest point not unique; not linear & normed spaces; the median \\
 finiteness & closest point never reached & completeness; $L^2$ \\
 \end{tabular}
